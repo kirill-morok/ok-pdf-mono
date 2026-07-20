@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Помічник ОК</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="container">
+    <header class="hero">
+        <h1>Помічник ОК</h1>
+        <p class="subtitle">Розрахунок доходів з довідки ОК-5 / ОК-7</p>
+    </header>
+
+    <section class="card upload-card">
+        <label class="dropzone" id="dropzone">
+            <input type="file" id="file-input" accept="application/pdf" hidden>
+            <div class="dropzone-content">
+                <div class="dropzone-icon">＋</div>
+                <div class="dropzone-title">Перетягніть PDF або натисніть, щоб обрати</div>
+                <div class="dropzone-hint">Довідка ОК-5 або ОК-7 з Пенсійного фонду</div>
+            </div>
+        </label>
+
+        <div class="percent-row">
+            <label for="percent-input">Відсоток для віднімання</label>
+            <div class="percent-input-wrap">
+                <input type="number" id="percent-input" min="0" max="100" step="0.01" value="22">
+                <span class="percent-suffix">%</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="loading" class="card status-card hidden">
+        <div class="spinner"></div>
+        <div>Обробка документа…</div>
+    </section>
+
+    <section id="error" class="card error-card hidden"></section>
+
+    <section id="result" class="hidden">
+        <div class="card person-card">
+            <div class="label">Застрахована особа</div>
+            <div class="person-name" id="full-name"></div>
+        </div>
+
+        <div class="card table-card">
+            <div class="label">Усього за рік</div>
+            <table class="years-table">
+                <thead>
+                    <tr><th>Рік</th><th>Сума, ₴</th></tr>
+                </thead>
+                <tbody id="years-body"></tbody>
+            </table>
+        </div>
+
+        <div class="totals">
+            <div class="card total-card">
+                <div class="label">Загальна сума</div>
+                <div class="total-value" id="total-sum"></div>
+            </div>
+            <div class="card total-card accent">
+                <div class="label">Мінус <span id="percent-label">22</span>%</div>
+                <div class="total-value" id="total-minus"></div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <span>Дані не зберігаються. Обробка відбувається на сервері та одразу відкидається.</span>
+    </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
