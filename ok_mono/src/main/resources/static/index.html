@@ -26,7 +26,7 @@
         <div class="percent-row">
             <label for="percent-input">Відсоток для віднімання</label>
             <div class="percent-input-wrap">
-                <input type="number" id="percent-input" min="0" max="100" step="0.01" value="22">
+                <input type="number" id="percent-input" min="0" max="100" step="0.01" value="30">
                 <span class="percent-suffix">%</span>
             </div>
         </div>
@@ -41,7 +41,7 @@
 
     <section id="result" class="hidden">
         <div class="card person-card">
-            <div class="label">Застрахована особа</div>
+            <div class="label">ПІБ</div>
             <div class="person-name" id="full-name"></div>
         </div>
 
@@ -61,9 +61,17 @@
                 <div class="total-value" id="total-sum"></div>
             </div>
             <div class="card total-card accent">
-                <div class="label">Мінус <span id="percent-label">22</span>%</div>
+                <div class="label">Мінус <span id="percent-label">30</span>%</div>
                 <div class="total-value" id="total-minus"></div>
             </div>
+        </div>
+
+        <div class="card summary-card">
+            <div class="summary-header">
+                <div class="label">Готовий текст</div>
+                <button type="button" class="copy-btn" id="copy-btn">Скопіювати</button>
+            </div>
+            <div class="summary-text" id="summary-text"></div>
         </div>
     </section>
 

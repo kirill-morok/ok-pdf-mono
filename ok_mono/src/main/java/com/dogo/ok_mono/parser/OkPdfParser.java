@@ -16,6 +16,8 @@ import java.util.regex.Pattern;
 @Component
 public class OkPdfParser {
 
+    private static final Pattern FORM_TYPE = Pattern.compile("Форма\\s+(ОК-[57])");
+
     private static final Pattern FULL_NAME = Pattern.compile(
             "Прізвище,\\s*ім['’]я,\\s*по\\s*батькові:\\s*(.+)");
 
@@ -35,12 +37,21 @@ public class OkPdfParser {
     }
 
     ParsedOk parseText(String text) {
+        String formType = extractFormType(text);
         String fullName = extractFullName(text);
         List<YearTotal> totals = extractYearTotals(text);
         BigDecimal sum = totals.stream()
                 .map(YearTotal::amount)
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
-        return new ParsedOk(fullName, totals, sum);
+        return new ParsedOk(formType, fullName, totals, sum);
+    }
+
+    private String extractFormType(String text) {
+        Matcher m = FORM_TYPE.matcher(text);
+        if (!m.find()) {
+            throw new IllegalArgumentException("Не вдалося визначити тип форми (ОК-5/ОК-7)");
+        }
+        return m.group(1);
     }
 
     private String extractFullName(String text) {

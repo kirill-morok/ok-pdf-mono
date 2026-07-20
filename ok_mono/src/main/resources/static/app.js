@@ -11,6 +11,8 @@ const fullNameEl = document.getElementById('full-name');
 const yearsBody = document.getElementById('years-body');
 const totalSumEl = document.getElementById('total-sum');
 const totalMinusEl = document.getElementById('total-minus');
+const summaryTextEl = document.getElementById('summary-text');
+const copyBtn = document.getElementById('copy-btn');
 
 const moneyFormat = new Intl.NumberFormat('uk-UA', {
     minimumFractionDigits: 2,
@@ -95,6 +97,16 @@ function renderTotals() {
     const minus = total * (1 - percent / 100);
     totalSumEl.textContent = moneyFormat.format(total) + ' ₴';
     totalMinusEl.textContent = moneyFormat.format(minus) + ' ₴';
+    summaryTextEl.textContent = buildSummary(percent, total, minus);
+}
+
+function buildSummary(percent, total, minus) {
+    const years = lastParsed.yearTotals.map(y => y.year);
+    const minYear = Math.min(...years);
+    const maxYear = Math.max(...years);
+    return `${lastParsed.formType} ${lastParsed.fullName} за період ${minYear}-${maxYear}, `
+        + `загальна сума ${moneyFormat.format(total)} грн, `
+        + `з урахуванням ${formatPercentLabel(percent)}% ${moneyFormat.format(minus)} грн`;
 }
 
 function clampPercent(v) {
@@ -116,3 +128,18 @@ function showError(msg) {
 
 function show(el) { el.classList.remove('hidden'); }
 function hide(el) { el.classList.add('hidden'); }
+
+copyBtn.addEventListener('click', async () => {
+    try {
+        await navigator.clipboard.writeText(summaryTextEl.textContent);
+        const orig = copyBtn.textContent;
+        copyBtn.textContent = 'Скопійовано';
+        copyBtn.classList.add('copied');
+        setTimeout(() => {
+            copyBtn.textContent = orig;
+            copyBtn.classList.remove('copied');
+        }, 1500);
+    } catch (e) {
+        showError('Не вдалося скопіювати: ' + e.message);
+    }
+});

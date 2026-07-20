@@ -22,6 +22,7 @@ class OkPdfParserTest {
             result = parser.parse(is);
         }
 
+        assertEquals("ОК-5", result.formType());
         assertEquals("ТІТОВ КИРИЛО ГЕОРГІЙОВИЧ", result.fullName());
 
         Map<Integer, BigDecimal> expected = Map.of(
